@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import DcaExample from "@/components/DcaExample";
 import ProjectVisual from "@/components/ProjectVisual";
 import { projects } from "@/lib/data";
 
@@ -47,6 +48,7 @@ export default async function CaseStudy({ params }: RouteProps) {
           {project.sections.map(({ heading, text }) => (
             <section key={heading}><h2>{heading}</h2><p>{text}</p></section>
           ))}
+          {project.visual === "dca" && <DcaExample />}
         </div>
       </div>
       <div className="next-project">
