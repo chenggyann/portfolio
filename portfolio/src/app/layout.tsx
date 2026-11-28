@@ -1,57 +1,27 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-// TODO: update siteUrl once you've deployed (e.g. https://luke.vercel.app)
-const siteUrl = "https://your-portfolio.vercel.app";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "Luke | Full-Stack Developer",
-  description:
-    "Luke (Lee Cheng Yan) - full-stack developer building modern web apps with React, Next.js and TypeScript.",
-  keywords: [
-    "Luke",
-    "Lee Cheng Yan",
-    "full-stack developer",
-    "software engineer",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "portfolio",
-  ],
-  authors: [{ name: "Luke" }],
+  title: { default: "Luke Lee · Software Engineering Portfolio", template: "%s · Luke Lee" },
+  description: "Melbourne-based software engineering portfolio covering web and mobile development, software QA and technical integration.",
+  authors: [{ name: "Cheng Yan Lee" }],
   openGraph: {
-    title: "Luke | Full-Stack Developer",
-    description:
-      "Full-stack developer building modern web apps with React, Next.js and TypeScript.",
-    url: siteUrl,
-    siteName: "Luke's Portfolio",
+    title: "Luke Lee · Software Engineering Portfolio",
+    description: "Selected software projects, case studies and contact details.",
     type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html lang="en-AU" id="top">
+      <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );
