@@ -1,34 +1,23 @@
-# Luke's Portfolio
+# Luke Lee · Portfolio
 
-My personal portfolio website, built with Next.js 15 (App Router), React 19,
-TypeScript and Tailwind CSS v4. Deployed on Vercel.
+A static Next.js portfolio with case studies covering student-team software development, an EV charging testbed, personal software and QA work.
 
-## Sections
-
-- **Hero** – intro with an animated typing effect for my roles
-- **About** – background and quick facts
-- **Skills** – languages, frontend, backend and tooling
-- **Projects** – featured work with links to source and live demos
-- **Contact** – email and social links
-
-## Editing my content
-
-All personal content (name, bio, skills, projects, socials) lives in one place:
-
-```
-src/lib/data.ts
-```
-
-Update that file to change what appears across the site.
-
-## Running locally
+## Run locally
 
 ```bash
-npm install
-npm run dev        # http://localhost:3000
-npm run build      # production build
+npm ci
+npm run dev
+npm run build
 ```
 
-## Deploying
+The development server uses http://localhost:3000. The production build generates a static website in `out/`. It requires no API keys, database, environment variables or Next.js server.
 
-Pushing to the `main` branch on GitHub triggers an automatic deploy on Vercel.
+If you have the archive with `out/` included, run `python -m http.server 3000 --directory out` from the extracted folder to preview the production export without installing npm dependencies.
+
+## Update the portfolio
+
+- `src/lib/data.ts` contains the profile, technologies and case studies.
+- `src/app/globals.css` controls the layout and visual styles.
+- `src/app/work/[slug]/page.tsx` renders the individual project pages.
+
+For Vercel, keep the repository's existing Next.js app root and use the framework's build settings. For a static host, publish the contents of `out/`.
